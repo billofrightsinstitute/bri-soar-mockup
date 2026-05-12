@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  border-color: theme("colors.bri.line");
+}
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle horizontal scroll shadow */
+.scroll-shadow {
+  background:
+    linear-gradient(to right, white 30%, rgba(255, 255, 255, 0)) left center / 32px 100% no-repeat,
+    linear-gradient(to left, white 30%, rgba(255, 255, 255, 0)) right center / 32px 100% no-repeat,
+    radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0)) left center / 18px 100% no-repeat,
+    radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0)) right center / 18px 100% no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* Timeline tick highlight pulse on active clip */
+@keyframes pulseBand {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.active-band {
+  animation: pulseBand 2.4s ease-in-out infinite;
+}
